@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibely · ecom home</title>
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #faf8f6;
+      color: #1e1e1e;
+    }
+
+    /* container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #eae6e0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #2b1c1a, #4a2e2a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo i {
+      -webkit-text-fill-color: #c97b63;
+      margin-right: 6px;
+      font-size: 2rem;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-icons a {
+      color: #2f2a26;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .nav-icons a i {
+      margin-right: 6px;
+      color: #b07b67;
+    }
+
+    .nav-icons a:hover {
+      color: #b45f45;
+    }
+
+    .cart-badge {
+      background: #d9c2b8;
+      padding: 0.2rem 0.6rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem 0 2rem;
+      gap: 2rem;
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #1f1916;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(130deg, #c57b62, #a5563e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      margin: 1.2rem 0 2rem;
+      font-size: 1.1rem;
+      color: #4f4540;
+      max-width: 450px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2b1c1a;
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 28, 26, 0.15);
+    }
+
+    .btn i {
+      margin-right: 10px;
+    }
+
+    .btn:hover {
+      background: #4a2e2a;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(43, 28, 26, 0.2);
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 40px 40px 40px 4px;
+      object-fit: cover;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* category strip */
+    .category-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 3rem 0 2.5rem;
+    }
+
+    .cat-item {
+      background: white;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #ece6e0;
+      font-weight: 500;
+      color: #2f2a26;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cat-item i {
+      color: #b07b67;
+      font-size: 1rem;
+    }
+
+    .cat-item:hover {
+      background: #f3ede8;
+      border-color: #d3b9ae;
+      transform: scale(1.02);
+    }
+
+    /* product grid */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 2.8rem 0 1.5rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-title i {
+      color: #b97f6b;
+      font-size: 1.8rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.2rem 1rem 1.8rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+      transition: 0.25s ease;
+      border: 1px solid #f0e9e3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px -12px rgba(43, 28, 26, 0.12);
+      border-color: #dccfc6;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 24px;
+      background: #f4efea;
+      margin-bottom: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .product-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.2rem;
+      color: #1f1916;
+    }
+
+    .product-card .price {
+      font-weight: 700;
+      color: #2b1c1a;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      margin: 0.3rem 0;
+    }
+
+    .product-card .old-price {
+      text-decoration: line-through;
+      color: #8f7b72;
+      font-size: 0.9rem;
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    .product-card .rating {
+      color: #f4b183;
+      font-size: 0.9rem;
+      margin: 0.2rem 0 0.5rem;
+    }
+
+    .add-btn {
+      background: #f3ede8;
+      border: none;
+      width: 100%;
+      padding: 0.7rem 0;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #2f2621;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.5rem;
+      cursor: pointer;
+    }
+
+    .add-btn i {
+      color: #b07b67;
+    }
+
+    .add-btn:hover {
+      background: #2b1c1a;
+      color: white;
+    }
+    .add-btn:hover i {
+      color: white;
+    }
+
+    /* banner */
+    .banner {
+      background: #e6dbd3;
+      border-radius: 48px;
+      padding: 2.5rem 3rem;
+      margin: 2rem 0 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background-image: radial-gradient(circle at 100% 0%, #dacbc1, #e6dbd3);
+    }
+
+    .banner h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #1f1916;
+    }
+
+    .banner h2 i {
+      color: #b45f45;
+      margin-right: 10px;
+    }
+
+    .banner p {
+      font-size: 1.1rem;
+      color: #3d322d;
+    }
+
+    .banner .btn {
+      background: #1f1916;
+      box-shadow: none;
+    }
+    .banner .btn:hover {
+      background: #3a2c27;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 1px solid #e2d8d0;
+      padding: 2.5rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #4f4540;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2.4rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #3d322d;
+      font-weight: 450;
+    }
+
+    .footer-links a:hover {
+      color: #b45f45;
+    }
+
+    .social i {
+      font-size: 1.4rem;
+      margin-left: 1.2rem;
+      color: #4f4540;
+      transition: 0.2s;
+    }
+    .social i:hover {
+      color: #2b1c1a;
+      transform: scale(1.1);
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      .banner {
+        flex-direction: column;
+        gap: 1.2rem;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+      .footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.2rem;
+      }
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTV0NLN2X5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-NTV0NLN2X5');
+</script>
+
+
+</head>
+<body>
+  <div class="container">
+
+    <!-- header -->
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-spa"></i> Vibely
+      </div>
+      <div class="nav-icons">
+       <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+          <i class="fas fa-shopping-bag"></i> Cart <span class="cart-badge">3</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- hero -->
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Feel the <span>Vibely</span> energy</h1>
+        <p>Curated essentials for your everyday glow. Fresh styles, honest prices — all with a touch of warmth.</p>
+        <a href="#" class="btn"><i class="fas fa-leaf"></i> Explore collection</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&auto=format&fit=crop" alt="Vibely hero" loading="lazy">
+      </div>
+    </div>
+
+    <!-- category strip (with icons) -->
+    <div class="category-strip">
+      <span class="cat-item"><i class="fas fa-couch"></i> Living</span>
+      <span class="cat-item"><i class="fas fa-utensils"></i> Kitchen</span>
+      <span class="cat-item"><i class="fas fa-bed"></i> Bedroom</span>
+      <span class="cat-item"><i class="fas fa-paint-brush"></i> Decor</span>
+      <span class="cat-item"><i class="fas fa-seedling"></i> Plants</span>
+      <span class="cat-item"><i class="fas fa-lightbulb"></i> Lighting</span>
+    </div>
+
+    <!-- products -->
+    <div class="section-title">
+      <i class="fas fa-crown"></i> Bestsellers
+    </div>
+
+    <div class="product-grid">
+      <!-- product 1 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1544449796-4a0bc0c57be2?w=400&auto=format&fit=crop" alt="Vibely ceramic vase" loading="lazy">
+        <h3>Minimalist Vase</h3>
+        <div class="price">$42.00</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.7</div>
+        <button class="add-btn"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <!-- product 2 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1567225557594-88dd73e2f2e0?w=400&auto=format&fit=crop" alt="Vibely plant pot" loading="lazy">
+        <h3>Terracotta Pot</h3>
+        <div class="price">$28.50</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</div>
+        <button class="add-btn"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <!-- product 3 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1595853035070-59a39fe84de3?w=400&auto=format&fit=crop" alt="Vibely macrame" loading="lazy">
+        <h3>Macrame Wall Art</h3>
+        <div class="price">$55.00 <span class="old-price">$72</span></div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</div>
+        <button class="add-btn"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <!-- product 4 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1572375992502-2be8d62b2f4a?w=400&auto=format&fit=crop" alt="Vibely candle set" loading="lazy">
+        <h3>Aroma Candle Set</h3>
+        <div class="price">$34.90</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.8</div>
+        <button class="add-btn"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <!-- product 5 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=400&auto=format&fit=crop" alt="Vibely tray" loading="lazy">
+        <h3>Wooden Serving Tray</h3>
+        <div class="price">$39.00</div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</div>
+        <button class="add-btn"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <!-- product 6 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f0f0?w=400&auto=format&fit=crop" alt="Vibely wall mirror" loading="lazy">
+        <h3>Round Wall Mirror</h3>
+        <div class="price">$68.00 <span class="old-price">$89</span></div>
+        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</div>
+        <button class="add-btn"><i class="fas fa-plus"></i> Add</button>
+      </div>
+    </div>
+
+    <!-- banner / promo -->
+    <div class="banner">
+      <div>
+        <h2><i class="fas fa-gift"></i> New Vibes</h2>
+        <p>Fresh drops — up to 25% off for members</p>
+      </div>
+      <a href="#" class="btn"><i class="fas fa-arrow-right"></i> Shop now</a>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="logo" style="font-size: 1.8rem;"><i class="fas fa-spa"></i> Vibely</div>
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Journal</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-pinterest"></i>
+        <i class="fab fa-tiktok"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
